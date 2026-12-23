@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark" data-motion="on">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>CellScope · Biología celular</title>
+  <meta name="description" content="CellScope: explora, comprende y domina la biología celular con tarjetas de estudio, un laboratorio interactivo y estadísticas de aprendizaje.">
+  <meta name="theme-color" content="#080E1A">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <script>
+    /* Aplica las preferencias guardadas antes de pintar la página. */
+    (function () {
+      var root = document.documentElement, prefs = {};
+      try { prefs = (JSON.parse(localStorage.getItem('cellscope:v1')) || {}).prefs || {}; } catch (e) {}
+      if (prefs.theme === 'light') root.dataset.theme = 'light';
+      var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (prefs.motion === false || (prefs.motion === undefined && reduce)) root.dataset.motion = 'off';
+    })();
+  </script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Definiciones compartidas: degradados de las ilustraciones e iconos de la interfaz -->
+  <svg class="defs" width="0" height="0" aria-hidden="true" focusable="false">
+    <defs>
+      <radialGradient id="g-cyt" cx="50%" cy="46%" r="58%">
+        <stop offset="0" style="stop-color:var(--cyt-1)"/>
+        <stop offset="1" style="stop-color:var(--cyt-2)"/>
+      </radialGradient>
+      <radialGradient id="g-nuc" cx="42%" cy="38%" r="68%">
+        <stop offset="0" style="stop-color:var(--nuc-d)"/>
+        <stop offset="1" style="stop-color:var(--nuc-c)"/>
+      </radialGradient>
+      <radialGradient id="g-vac" cx="38%" cy="32%" r="78%">
+        <stop offset="0" style="stop-color:var(--vac-d)"/>
+        <stop offset="1" style="stop-color:var(--vac-c)"/>
+      </radialGradient>
+    </defs>
+
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 10.8 12 4l8 6.8V19a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19z"/><path d="M9.5 20.5v-6h5v6"/></symbol>
+    <symbol id="i-cards" viewBox="0 0 24 24"><rect x="3.5" y="7.5" width="13" height="13" rx="2.5"/><path d="M8 4.5h9.5a3 3 0 0 1 3 3V16"/></symbol>
+    <symbol id="i-lab" viewBox="0 0 24 24"><path d="m9.2 4.6 3.6-1.5 3.4 8-3.6 1.5zM11.6 13.1l.8 1.9"/><path d="M15.6 9.2A6 6 0 0 1 15 20.5"/><path d="M5 20.5h14M6.5 16.5h6"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3.8 2.5 5.2 5.7.8-4.1 4 1 5.7-5.1-2.7-5.1 2.7 1-5.7-4.1-4 5.7-.8z"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M12 3.5a8.5 8.5 0 1 0 8.5 8.5H12z"/><path d="M15.5 3.8a8.5 8.5 0 0 1 4.7 4.7h-4.7z"/></symbol>
+    <symbol id="i-gear" viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.2"/><circle cx="9" cy="17" r="2.2"/></symbol>
+    <symbol id="i-left" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+    <symbol id="i-right" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-repeat" viewBox="0 0 24 24"><path d="M4.5 12a7.5 7.5 0 0 1 13-5.1L20 9.5"/><path d="M20 4.5v5h-5"/><path d="M19.5 12a7.5 7.5 0 0 1-13 5.1L4 14.5"/><path d="M4 19.5v-5h5"/></symbol>
+    <symbol id="i-shuffle" viewBox="0 0 24 24"><path d="M3.5 7H7c4 0 6 10 10 10h3.5M3.5 17H7c1.4 0 2.500-1.200 3.500-2.800M14 8.800C15 7.700 16 7 17 7h3.500"/><path d="m18 4.500 2.500 2.500L18 9.500M18 14.500l2.500 2.500-2.500 2.500"/></symbol>
+    <symbol id="i-flip" viewBox="0 0 24 24"><path d="M12 4v16" stroke-dasharray="2 3"/><path d="M8.500 7 4 17.500h4.500zM15.500 7 20 17.500h-4.500z"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.600 5.600 7 7M17 17l1.400 1.400M5.600 18.400 7 17M17 7l1.400-1.400"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M19.500 14.500A8 8 0 0 1 9.500 4.500a8 8 0 1 0 10 10z"/></symbol>
+    <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 17.500c0-2-3-3.700-3-7.500a6 6 0 0 1 12 0c0 3.800-3 5.500-3 7.500zM10 20.500h4"/></symbol>
+    <symbol id="i-dot" viewBox="0 0 24 24"><circle cx="12" cy="12" r="2.500"/></symbol>
+  </svg>
+
+  <button type="button" class="skip" id="skip">Saltar al contenido</button>
+
+  <aside class="sidebar">
+    <a class="brand" href="#inicio" aria-label="CellScope, ir al inicio">
+      <img src="assets/logo.svg" width="36" height="36" alt="">
+      <span>CellScope</span>
+    </a>
+    <nav class="sidenav" aria-label="Secciones">
+      <a href="#inicio" data-nav="inicio"><svg class="ico"><use href="#i-home"/></svg>Inicio</a>
+      <a href="#flashcards" data-nav="flashcards"><svg class="ico"><use href="#i-cards"/></svg>Flashcards</a>
+      <a href="#laboratorio" data-nav="laboratorio"><svg class="ico"><use href="#i-lab"/></svg>Laboratorio celular</a>
+      <a href="#favoritos" data-nav="favoritos"><svg class="ico"><use href="#i-star"/></svg>Favoritos<span class="nav-count" data-fav-count hidden></span></a>
+      <a href="#estadisticas" data-nav="estadisticas"><svg class="ico"><use href="#i-chart"/></svg>Estadísticas</a>
+      <a href="#configuracion" data-nav="configuracion"><svg class="ico"><use href="#i-gear"/></svg>Configuración</a>
+    </nav>
+    <div class="side-foot">
+      <div class="side-progress">
+        <p><span>Dominio total</span><b data-side-pct>0 %</b></p>
+        <div class="bar"><i data-side-bar></i></div>
+      </div>
+      <button type="button" class="btn-quiet" data-theme-toggle><svg class="ico"><use href="#i-sun"/></svg><span></span></button>
+    </div>
+  </aside>
+
+  <header class="topbar">
+    <a class="brand" href="#inicio" aria-label="CellScope, ir al inicio">
+      <img src="assets/logo.svg" width="32" height="32" alt="">
+      <span>CellScope</span>
+    </a>
+    <a class="icon-btn" href="#configuracion" data-nav="configuracion" aria-label="Configuración"><svg class="ico"><use href="#i-gear"/></svg></a>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <noscript><p class="empty">CellScope necesita JavaScript para funcionar. Actívalo en tu navegador y vuelve a cargar la página.</p></noscript>
+
+    <!-- INICIO -->
+    <section class="view" id="view-inicio" hidden>
+      <div class="hero">
+        <div class="hero-text">
+          <img class="hero-logo" src="assets/logo.svg" width="64" height="64" alt="Logotipo de CellScope: una lupa cuya lente es una célula">
+          <h1 tabindex="-1">CellScope</h1>
+          <p class="slogan">Explora, comprende y domina la biología celular</p>
+          <div class="hero-actions">
+            <button type="button" class="btn btn-primary" id="btn-start">Comenzar a estudiar</button>
+            <a class="btn" href="#laboratorio">Abrir el laboratorio</a>
+          </div>
+          <div class="hero-progress" id="home-progress"></div>
+        </div>
+        <div class="scope" id="scope">
+          <div class="scope-ring" id="scope-ring" aria-hidden="true"></div>
+          <div class="scope-cell" id="scope-cell" role="img" aria-label="Ilustración de una célula animal, un tipo de célula eucariota, con su núcleo y sus orgánulos vistos a través de una lupa"></div>
+          <div class="lens" id="lens" aria-hidden="true">
+            <span class="lens-handle"></span>
+            <div class="lens-glass"><div class="lens-img" id="lens-img"></div></div>
+            <span class="lens-label" id="lens-label"></span>
+          </div>
+        </div>
+      </div>
+      <h2 class="section-title">Categorías de aprendizaje</h2>
+      <div class="cats" id="home-cats"></div>
+    </section>
+
+    <!-- FLASHCARDS -->
+    <section class="view" id="view-flashcards" hidden>
+      <header class="view-head">
+        <h1 tabindex="-1">Flashcards</h1>
+        <button type="button" class="btn btn-small" id="btn-shuffle" aria-pressed="false"><svg class="ico"><use href="#i-shuffle"/></svg>Orden aleatorio</button>
+      </header>
+      <div class="chips" id="deck-chips" role="group" aria-label="Categoría de estudio"></div>
+
+      <div id="study">
+        <div class="study-meta">
+          <p class="counter" id="counter"></p>
+          <button type="button" class="btn btn-small" id="btn-fav" aria-pressed="false"><svg class="ico"><use href="#i-star"/></svg><span></span></button>
+        </div>
+        <div class="segments" id="segments" role="progressbar" aria-label="Tarjetas evaluadas en esta sesión" aria-valuemin="0"></div>
+
+        <div class="scene" id="scene">
+          <div class="slide" id="slide">
+            <div class="card" id="card">
+              <article class="face front" id="face-front"></article>
+              <article class="face back" id="face-back"></article>
+            </div>
+          </div>
+        </div>
+
+        <div class="controls">
+          <button type="button" class="btn ctl-prev" id="btn-prev"><svg class="ico"><use href="#i-left"/></svg>Anterior</button>
+          <button type="button" class="btn btn-review" id="btn-review"><svg class="ico"><use href="#i-repeat"/></svg>Necesito repasar</button>
+          <button type="button" class="btn btn-master" id="btn-master"><svg class="ico"><use href="#i-check"/></svg>Dominado</button>
+          <button type="button" class="btn ctl-next" id="btn-next"><span>Siguiente</span><svg class="ico"><use href="#i-right"/></svg></button>
+        </div>
+        <p class="keys">
+          <span><kbd>Espacio</kbd> girar</span><span><kbd>←</kbd> <kbd>→</kbd> cambiar</span><span><kbd>1</kbd> repasar</span><span><kbd>2</kbd> dominado</span><span><kbd>F</kbd> favorito</span><span><kbd>A</kbd> aleatorio</span>
+        </p>
+        <p class="touch-tip">Toca la tarjeta para girarla y desliza para cambiar.</p>
+      </div>
+
+      <div id="results" hidden></div>
+    </section>
+
+    <!-- LABORATORIO -->
+    <section class="view" id="view-laboratorio" hidden>
+      <header class="view-head">
+        <h1 tabindex="-1">Laboratorio celular</h1>
+        <div class="seg" role="group" aria-label="Tipo de célula" id="lab-type">
+          <button type="button" data-cell="animal">Célula animal</button>
+          <button type="button" data-cell="vegetal">Célula vegetal</button>
+        </div>
+      </header>
+      <div class="lab">
+        <div class="stage">
+          <div id="lab-svg"></div>
+          <p class="stage-name" id="lab-hover" aria-hidden="true"></p>
+          <p class="stage-note">Esquema didáctico: los colores y las proporciones no son reales.</p>
+        </div>
+        <aside class="panel" id="lab-panel" aria-live="polite"></aside>
+        <div class="lab-list">
+          <h2>Estructuras</h2>
+          <div class="chips chips-wrap" id="lab-chips"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAVORITOS -->
+    <section class="view" id="view-favoritos" hidden>
+      <header class="view-head">
+        <h1 tabindex="-1">Favoritos</h1>
+        <button type="button" class="btn btn-primary btn-small" id="btn-study-favs">Estudiar favoritas</button>
+      </header>
+      <div id="favs"></div>
+    </section>
+
+    <!-- ESTADÍSTICAS -->
+    <section class="view" id="view-estadisticas" hidden>
+      <header class="view-head">
+        <h1 tabindex="-1">Estadísticas</h1>
+        <button type="button" class="btn btn-small" id="btn-study-review"></button>
+      </header>
+      <div id="stats"></div>
+    </section>
+
+    <!-- CONFIGURACIÓN -->
+    <section class="view view-narrow" id="view-configuracion" hidden>
+      <header class="view-head"><h1 tabindex="-1">Configuración</h1></header>
+      <div class="settings">
+        <div class="setting">
+          <div><h2>Apariencia</h2><p>Elige el modo que te resulte más cómodo para leer.</p></div>
+          <div class="seg" role="group" aria-label="Apariencia" id="set-theme">
+            <button type="button" data-theme-set="dark"><svg class="ico"><use href="#i-moon"/></svg>Oscuro</button>
+            <button type="button" data-theme-set="light"><svg class="ico"><use href="#i-sun"/></svg>Claro</button>
+          </div>
+        </div>
+        <div class="setting">
+          <div><h2 id="lbl-motion">Animaciones</h2><p>Giros, transiciones y movimiento ambiental de la célula.</p></div>
+          <button type="button" class="switch" role="switch" id="set-motion" aria-labelledby="lbl-motion"><i></i></button>
+        </div>
+        <div class="setting">
+          <div><h2>Almacenamiento</h2><p id="storage-status"></p></div>
+        </div>
+        <div class="setting">
+          <div><h2>Reiniciar progreso</h2><p>Borra las tarjetas estudiadas, los favoritos y el historial de sesiones. Conserva tus preferencias.</p></div>
+          <button type="button" class="btn btn-danger" id="btn-reset">Reiniciar progreso</button>
+        </div>
+      </div>
+      <h2 class="section-title">Atajos de teclado en Flashcards</h2>
+      <dl class="shortcuts">
+        <div><dt><kbd>Espacio</kbd> o <kbd>Intro</kbd></dt><dd>Girar la tarjeta</dd></div>
+        <div><dt><kbd>←</kbd> y <kbd>→</kbd></dt><dd>Tarjeta anterior y siguiente</dd></div>
+        <div><dt><kbd>1</kbd></dt><dd>Marcar «Necesito repasar»</dd></div>
+        <div><dt><kbd>2</kbd></dt><dd>Marcar «Dominado»</dd></div>
+        <div><dt><kbd>F</kbd></dt><dd>Guardar en favoritos o quitar</dd></div>
+        <div><dt><kbd>A</kbd></dt><dd>Activar o desactivar el orden aleatorio</dd></div>
+      </dl>
+    </section>
+
+    <footer class="credit"><p>Creado por <span>Dania Sayre Perlaza Castillo</span></p></footer>
+  </main>
+
+  <nav class="tabbar" aria-label="Secciones">
+    <a href="#inicio" data-nav="inicio"><svg class="ico"><use href="#i-home"/></svg>Inicio</a>
+    <a href="#flashcards" data-nav="flashcards"><svg class="ico"><use href="#i-cards"/></svg>Flashcards</a>
+    <a href="#laboratorio" data-nav="laboratorio"><svg class="ico"><use href="#i-lab"/></svg>Laboratorio</a>
+    <a href="#favoritos" data-nav="favoritos"><svg class="ico"><use href="#i-star"/></svg>Favoritos</a>
+    <a href="#estadisticas" data-nav="estadisticas"><svg class="ico"><use href="#i-chart"/></svg>Estadísticas</a>
+  </nav>
+
+  <dialog id="reset-dialog" aria-labelledby="reset-title">
+    <h2 id="reset-title">¿Reiniciar todo el progreso?</h2>
+    <p id="reset-text"></p>
+    <div class="dialog-actions">
+      <button type="button" class="btn" id="reset-cancel">Cancelar</button>
+      <button type="button" class="btn btn-danger" id="reset-confirm">Borrar progreso</button>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>

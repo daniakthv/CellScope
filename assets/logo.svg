@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="CellScope">
+  <!-- Mango de la lupa -->
+  <path d="M45.5 45.5 57 57" stroke="#60A5FA" stroke-width="7" stroke-linecap="round"/>
+  <path d="M41.6 41.6 46 46" stroke="#2DD4BF" stroke-width="3.6" stroke-linecap="round"/>
+  <!-- Lente: a la vez aro de la lupa y membrana celular -->
+  <circle cx="26" cy="26" r="21.5" fill="#0E2A36"/>
+  <circle cx="26" cy="26" r="21.5" fill="none" stroke="#2DD4BF" stroke-width="4"/>
+  <circle cx="26" cy="26" r="16.6" fill="none" stroke="#5EEAD4" stroke-width="1.8" stroke-linecap="round" stroke-dasharray=".01 4.35" opacity=".75"/>
+  <!-- Núcleo y nucléolo -->
+  <circle cx="29" cy="28" r="7.8" fill="#A78BFA"/>
+  <circle cx="31.2" cy="26.4" r="2.7" fill="#4C3591"/>
+  <!-- Orgánulos -->
+  <rect x="13.6" y="17.6" width="11" height="5" rx="2.5" transform="rotate(-32 19 20)" fill="#60A5FA"/>
+  <circle cx="17" cy="31.5" r="2" fill="#60A5FA"/>
+  <circle cx="21.5" cy="36.4" r="1.3" fill="#5EEAD4"/>
+</svg>
